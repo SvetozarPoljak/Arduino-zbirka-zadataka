@@ -93,16 +93,17 @@ void loop() {
 document.addEventListener("DOMContentLoaded", function() {
   document.querySelectorAll('pre').forEach(function(block) {
     var button = document.createElement('button');
-    button.innerText = 'Copy';
-    button.style.cssText = 'position: absolute; top: 6px; right: 6px; cursor: pointer; padding: 4px 8px; font-size: 12px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 4px;';
+    button.innerText = '📋';
+    button.title = 'Kopiraj';
+    button.style.cssText = 'position: absolute; top: 6px; right: 6px; cursor: pointer; padding: 4px 8px; font-size: 14px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 4px;';
     
     block.style.position = 'relative';
     
     button.addEventListener('click', function() {
       var code = block.querySelector('code') ? block.querySelector('code').innerText : block.innerText;
       navigator.clipboard.writeText(code).then(function() {
-        button.innerText = 'Kopirano!';
-        setTimeout(function() { button.innerText = 'Copy'; }, 2000);
+        button.innerText = '✅';
+        setTimeout(function() { button.innerText = '📋'; }, 2000);
       });
     });
 
@@ -110,3 +111,4 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 </script>
+
