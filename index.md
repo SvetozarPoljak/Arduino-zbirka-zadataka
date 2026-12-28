@@ -14,8 +14,8 @@
 ```{toctree}
 :maxdepth: 2
 
-zadaci/serijska
-zadaci/lcd
+zadaci/serijska-komunikacija
+zadaci/lcd-i-tasteri
 zadaci/pls7
-zadaci/tajmeri
+zadaci/pls7-tajmeri-i-prekidi
 ```
