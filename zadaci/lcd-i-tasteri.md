@@ -3,8 +3,9 @@
 ```{toctree}
 :maxdepth: 1
 
-trceca-reklama
 brojac
 smajli-i-balon
+unos-i-pomeranje-reklame
 captcha
+trceca-reklama
 ```
