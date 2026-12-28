@@ -8,5 +8,6 @@ smajli-i-balon
 captcha
 unos-i-pomeranje-reklame
 riziko
+vesala
 trceca-reklama
 ```
