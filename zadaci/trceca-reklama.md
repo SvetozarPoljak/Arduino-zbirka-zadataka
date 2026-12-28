@@ -35,11 +35,8 @@ Prvih nekoliko koraka na displeju:
 
 ## Rešenje
 
-/*
-trceca reklama 
-*/
+```cpp
 #include <LiquidCrystal.h>
-
 #define MAX 40
 
 // Digital pins used for display
