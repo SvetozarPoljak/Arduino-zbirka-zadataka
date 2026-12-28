@@ -1,71 +1,107 @@
-# Fibonačijevi brojevi
+# Modifikacija stringa slovnim komandama
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
+Napisati program koji čeka da korisnik putem serijskog terminala unese neki niz karaktera. Nakon
+toga, od korisnika se traži da unese i jedan od sledećih simbola, od koga će zavisiti ispis na kraju:
+'M' da umanji sva slova, 'V' da uveća sva slova ili 'O' da obrne veličinu svih slova. Ukoliko među 
+unetim karakterima ima cifara, pri ispisu svaka treba da bude za 1 veća (pri čemu 9 prelazi u 0).
+Ostali karakteri se ispisuju normalno. Nakon ispisa, program treba da bude u mogućnosti da primi novi
+niz karaktera.
 
 ## Primer
 
 ```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
+IZLAZ: Unesite niz karaktera:
+ULAZ: 9ZdrAvo3?!
+IZLAZ: Unesite operaciju:
+ULAZ: O
+IZLAZ: 0zDRaVO4?!
+IZLAZ: Unesite niz karaktera:
+...
 ```
 
 ## Rešenje
 
 ```cpp
-int n;
+#define MAX 10
+
+char str[MAX];
 
 void setup(){
   Serial.begin(9600);
 }
 
 void loop(){
-  //mehaizam koji ce obezbediti korektan unos
-  do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
-      Serial.read();
-
-    //novi unos
-    while(Serial.available()==0);
-    delay(100);
-
-    n = Serial.parseInt();
-  }while(n < 0);
-
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
-  int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
+  Serial.println("Unesite niz karaktera: ");
+  while(Serial.available()==0){}
+  delay(100);
+  
+  int n = 0;
+  while(Serial.available()){
+    if(n < MAX){
+      str[n] = Serial.read();
+      n++;
     }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
-      }
+      Serial.read();
     }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  }
+
+  Serial.println("Unesite operaciju: ");
+  while(Serial.available()==0){}
+
+  bool greska = false;
+  char operacija = Serial.read();
+  switch(operacija){
+    case 'O':
+    {
+      for(int i = 0; i < n; i++){
+        if(str[i] >= 'A' && str[i] <= 'Z'){
+          str[i] += 32;
+        }else if(str[i] >= 'a' && str[i] <= 'z'){
+          str[i] -= 32;
+        }else if(str[i] >= '0' && str[i] < '9'){
+          str[i]++;
+        }else if(str[i] == '9'){
+          str[i] = '0';
+        } 
+      }//for
+      break;
+    }
+    case 'V':
+    {
+      for(int i = 0; i < n; i++){
+        if(str[i] >= 'a' && str[i] <= 'z'){
+          str[i] -= 32;
+        }else if(str[i] >= '0' && str[i] < '9'){
+          str[i]++;
+        }else if(str[i] == '9'){
+          str[i] = '0';
+        } 
+      }//for
+      break;
+    }
+    case 'M':
+    {
+      for(int i = 0; i < n; i++){
+        if(str[i] >= 'A' && str[i] <= 'Z'){
+          str[i] += 32;
+        }else if(str[i] >= '0' && str[i] < '9'){
+          str[i]++;
+        }else if(str[i] == '9'){
+          str[i] = '0';
+        } 
+      }//for
+      break;
+    }
+    default:{
+      Serial.println("Pogresna komanda!");
+      greska = true;
+    }
+  }//switch
+  if(!greska){
+    for(int i = 0; i < n; i++)
+      Serial.write(str[i]);
+    Serial.write('\n');  
+  }
 }
 ```
 <script>
