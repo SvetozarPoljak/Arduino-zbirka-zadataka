@@ -96,27 +96,16 @@ document.addEventListener("DOMContentLoaded", function() {
     button.innerText = '📋';
     button.title = 'Kopiraj';
     button.style.cssText = 'position: absolute; top: 6px; right: 6px; cursor: pointer; padding: 2px; font-size: 16px; background: transparent; border: none; outline: none;';
-    
     block.style.position = 'relative';
-    
     button.addEventListener('click', function() {
       var codeElement = block.querySelector('code');
-      var textToCopy = codeElement ? codeElement.innerText : block.innerText.replace('📋', '').replace('✅', '');
-      
+      var textToCopy = codeElement ? codeElement.innerText : block.innerText.replace('📋', '').replace('✅', '');    
       navigator.clipboard.writeText(textToCopy.trim()).then(function() {
         button.innerText = '✅';
         setTimeout(function() { button.innerText = '📋'; }, 2000);
       });
     });
-
     block.appendChild(button);
   });
 });
 </script>
-
-
-    block.appendChild(button);
-  });
-});
-</script>
-
