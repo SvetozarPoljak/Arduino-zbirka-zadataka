@@ -1,71 +1,50 @@
-# Fibonačijevi brojevi
+# Riziko kockice
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
+Napisati program koji simulira bacanje kockica u igri "Riziko". 
+Korisnik unosi broj kockica koje baca (od 1 do 3), nakon čega program ispisuje izvučene brojeve 
+(slučajno generisane brojeve od 1 do 6).
 
 ## Primer
 
 ```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
+IZLAZ: Unesite broj kockica: 
+ULAZ: 3 
+IZLAZ: Izvuceni su brojevi: 5 3 6
 ```
 
 ## Rešenje
 
 ```cpp
-int n;
+//broj kockica
+int n = 0;
+int kockica[3]; 
 
-void setup(){
+void setup() {
+  // put your setup code here, to run once:
   Serial.begin(9600);
+  randomSeed(A1);
 }
 
-void loop(){
-  //mehaizam koji ce obezbediti korektan unos
+void loop() {
+  // put your main code here, to run repeatedly:
   do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
+    n = 0;
+    while(Serial.available()){
       Serial.read();
-
-    //novi unos
+    }
+    Serial.print("Unesite broj kockica: \n");
     while(Serial.available()==0);
     delay(100);
-
     n = Serial.parseInt();
-  }while(n < 0);
+  }while(n>3 || n<1);
 
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
-  int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
-    }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
-      }
-    }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  Serial.print("\nKockice su: ");
+  for(int i = 0; i < n; i++){
+    kockica[i] = random(1,6+1);
+    Serial.print(kockica[i]);
+    Serial.print(" ");
+  }
+  Serial.print("\n");
 }
 ```
 <script>
