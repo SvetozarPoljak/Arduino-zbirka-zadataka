@@ -12,4 +12,5 @@ palindrom
 riziko_kockice
 vece_manje
 baka_i_brojevi
+supa
 ```
