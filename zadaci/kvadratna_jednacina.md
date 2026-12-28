@@ -1,71 +1,61 @@
-# Fibonačijevi brojevi
+# Kvadratna jednačina
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
+Korisnik zadaje koeficijente a, b i c u kvadratnoj jednačini a*x^2 + b*x + c = 0.
+Napisati program koji ispisuje rešenja x1 i x2 (u kompleksnoj formi, ako je 
+diskriminanta negativna).
 
 ## Primer
 
 ```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
+IZLAZ: Unesite koeficijente a, b i c:
+ULAZ: 1.0 2.0 3.0
+IZLAZ: x1 = -1.0 + i * 1.41, x2 = -1.0 - i * 1.41
 ```
 
 ## Rešenje
 
 ```cpp
-int n;
+// koeficijenti a b c redom
+float coef[3];
+//diskriminanta
+float D;
+// -b
+float minus_b;
 
-void setup(){
+void setup() {
   Serial.begin(9600);
 }
 
-void loop(){
-  //mehaizam koji ce obezbediti korektan unos
-  do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
-      Serial.read();
+void loop() {
 
-    //novi unos
-    while(Serial.available()==0);
-    delay(100);
+  //ciscenje bafera od prethodnih vrednosti
+  while(Serial.available()){
+    Serial.read();
+  }
 
-    n = Serial.parseInt();
-  }while(n < 0);
-
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
-  int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
-    }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
-      }
-    }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  Serial.println("Unesite koeficijente a, b i c:");
+  while(Serial.available()==0);
+  delay(100);
+  
+  for(int i = 0; i < 3; i++){
+    coef[i] = Serial.parseFloat();
+  }
+  
+  D = pow(coef[1],2) - 4*coef[0]*coef[2];
+  if(D < 0){
+    minus_b = -coef[1];
+    Serial.print("x1 = ");
+    Serial.print(minus_b/2);
+    Serial.print(" + ");
+    Serial.print("i*");
+    Serial.print(sqrt(-D)/2);
+    Serial.print(", x2 = ");
+    Serial.print(minus_b/2);
+    Serial.print(" - ");
+    Serial.print("i*");
+    Serial.print(sqrt(-D)/2);
+    Serial.print("\n\n");
+  }
 }
 ```
 <script>
