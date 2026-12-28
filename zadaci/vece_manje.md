@@ -1,71 +1,58 @@
-# Fibonačijevi brojevi
+# Veće-manje
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
-
-## Primer
-
-```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
-```
+Napisati program koji simulira igru veće-manje. U serijskom terminalu ispisati ceo broj iz
+intervala [1, 100]. Korisnik zatim unosi slovo 'V' ako procenjuje da ce sledeca vrednost biti
+veća od broja koji je ispisan u serijskom monitoru, a 'M' ako očekuje manju. Ukoliko je
+predviđanje tačno 3 puta za redom u serijskom terminalu se ispisuje “POBEDA”, a pri
+svakom promašaju se ispisuje “Više srece drugi put!”.
+Napomena: za generisanje brojeva iz intervala [1, 100] koristiti funkcije random() i
+randomSeed().
 
 ## Rešenje
 
 ```cpp
-int n;
+char predvidjanje;
+char tacan_ishod;
+int trenutni, sledeci;
+int niska_pogodaka = 0;
 
-void setup(){
+void setup() {
   Serial.begin(9600);
+  randomSeed(A1);
 }
 
-void loop(){
-  //mehaizam koji ce obezbediti korektan unos
-  do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
-      Serial.read();
+void loop() {
+  trenutni = random(1,100+1);
+  sledeci = random(1,100+1);
+  if(trenutni > sledeci){
+    tacan_ishod = 'M';
+  }else{
+    tacan_ishod = 'V';
+  }
 
-    //novi unos
-    while(Serial.available()==0);
+  Serial.println(trenutni);
+  
+  do{
+    while(Serial.available()){
+      Serial.read();
+    }
+    Serial.println("V/M ?"); 
+    while(Serial.available() == 0);
     delay(100);
 
-    n = Serial.parseInt();
-  }while(n < 0);
+    predvidjanje = Serial.read();
+  }while(predvidjanje != 'M' && predvidjanje != 'V');
 
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
-  int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
-    }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
-      }
+  if(predvidjanje == tacan_ishod){
+    niska_pogodaka++;
+    if(niska_pogodaka == 3){
+      niska_pogodaka = 0;
+      Serial.println("POBEDA");
     }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  }else{
+    niska_pogodaka = 0;
+    Serial.println("Vise srece drugi put!");
+  }  
 }
 ```
 <script>
