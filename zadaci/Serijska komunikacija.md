@@ -1,4 +1,4 @@
-# Zadaci za T1
+# Serijska komunikacija
 
 ```{toctree}
 :maxdepth: 1
