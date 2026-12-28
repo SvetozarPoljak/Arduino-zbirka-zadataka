@@ -5,7 +5,8 @@
 
 brojac
 smajli-i-balon
-unos-i-pomeranje-reklame
 captcha
+unos-i-pomeranje-reklame
+riziko
 trceca-reklama
 ```
