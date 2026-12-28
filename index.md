@@ -1,5 +1,3 @@
-# Arduino zbirka zadataka
-
 - Za potpuno razumevanje savetuje se ponavljanje osnova programskog jezika C. Gradivo možete ponoviti
   rešavanjem [zadataka za T1](https://programski-jezici-i-strukture-podataka.github.io/zbirka-zadataka/zadaci/t1.html).
 
