@@ -1,71 +1,115 @@
-# Fibonačijevi brojevi
+# Baka i brojevi
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
+Baka ne vidi dobro cifre, pa joj telefon čita brojeve naglas. Napisati program koji preko serijskog terminala prima niz cifara (najviše 10) 
+i ispisuje svaku cifru rečju (nula, jedan, dva, tri, cetiri, pet, sest, sedam, osam, devet), razdvojeno razmakom. 
+Ako unos sadrži bilo šta osim cifara, ispisuje se "Baka ne razume slova, samo brojeve.". Nakon toga program očekuje novi unos.
 
 ## Primer
 
 ```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
+IZLAZ: Unesite broj:
+ULAZ:  112
+IZLAZ: Baka cita: jedan jedan dva
+IZLAZ: Unesite broj:
+ULAZ:  12a
+IZLAZ: Baka ne razume slova, samo brojeve.
 ```
 
 ## Rešenje
 
 ```cpp
-int n;
+char broj[10];
 
-void setup(){
+void setup() {
+  // put your setup code here, to run once:
   Serial.begin(9600);
 }
 
-void loop(){
-  //mehaizam koji ce obezbediti korektan unos
-  do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
+void loop() {
+  // put your main code here, to run repeatedly:
+  Serial.println("Unesite broj: ");
+  while(Serial.available()==0);
+  delay(100);
+
+  int duzina = 0;
+  bool razume = true;
+  while(Serial.available()){
+    if(duzina < 10){
+      broj[duzina] = Serial.read();
+      duzina++;
+    }
+    else
       Serial.read();
+  }
 
-    //novi unos
-    while(Serial.available()==0);
-    delay(100);
+  
+  for(int i = 0; i < duzina; i++){
+    if(broj[i] < '0' || broj[i] > '9'){
+      razume = false;
+      break;
+    }
+  }
 
-    n = Serial.parseInt();
-  }while(n < 0);
-
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
-  int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
-    }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
+  if(razume){
+    Serial.print("Baka cita: ");
+    for(int i = 0; i < duzina; i++){
+      switch(broj[i]){
+        case '0':
+        {
+          Serial.print("nula ");
+          break;
+        }
+        case '1':
+        {
+          Serial.print("jedan ");
+          break;
+        }
+        case '2':
+        {
+          Serial.print("dva ");
+          break;
+        }
+        case '3':
+        {
+          Serial.print("tri ");
+          break;
+        }
+        case '4':
+        {
+          Serial.print("cetiri ");
+          break;
+        }
+        case '5':
+        {
+          Serial.print("pet ");
+          break;
+        }
+        case '6':
+        {
+          Serial.print("sest ");
+          break;
+        }
+        case '7':
+        {
+          Serial.print("sedam ");
+          break;
+        }
+        case '8':
+        {
+          Serial.print("osam ");
+          break;
+        }
+        case '9':
+        {
+          Serial.print("devet ");
+          break;
+        }
       }
     }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  }else{
+    Serial.print("Baka ne razume slova, samo brojeve.");
+  }
+  Serial.print('\n');
 }
 ```
 <script>
