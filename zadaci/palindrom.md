@@ -1,71 +1,60 @@
-# Fibonačijevi brojevi
+# Palindrom
 
-Napisati program koji preko serijskog porta ispisuje Fibonačijeve brojeve, 
-svaki u posebnom redu. Između svaka 2 uzastopna ispisa napraviti pauzu u trajanju od 1s. 
-Ispis treba zaustaviti neposredno pre prekoračenja opsega vrednosti.
-
+Napisati program koji omogućava korisniku unos stringa, a zatim proverava da li je uneti string palindrom.
+  
 ## Primer
 
 ```text
-ULAZ:  10
-IZLAZ: 	1
-IZLAZ: 	1
-IZLAZ: 	2
-IZLAZ: 	3
-IZLAZ: 	5
-IZLAZ: 	8
+IZLAZ: Unesite string: 
+ULAZ: papak
+IZLAZ: "papak" nije palindrom
 ```
 
 ## Rešenje
 
 ```cpp
-int n;
-
-void setup(){
+char str[1000];
+void setup() {
+  // put your setup code here, to run once:
   Serial.begin(9600);
 }
 
-void loop(){
-  //mehaizam koji ce obezbediti korektan unos
-  do{
-    n = -1;
-    //ciscenje serijskog ulaza za upisivanje novih vrednosti
-    while(Serial.available())
-      Serial.read();
+void loop() {
+  // put your main code here, to run repeatedly:
+  Serial.println("Unesite string: ");
+  while(Serial.available()==0);
+  delay(100);
 
-    //novi unos
-    while(Serial.available()==0);
-    delay(100);
-
-    n = Serial.parseInt();
-  }while(n < 0);
-
-  int fib1, fib2;
-  fib1 = 1;
-  fib2 = 1;
-  bool prvi_prolaz = true;
   int i = 0;
-  int temp;
-  while(fib2 < n){
-    if(prvi_prolaz){
-      prvi_prolaz = false;
-      Serial.println(fib1);
-      Serial.println(fib2);
-      delay(1000);
-    }else{
-      if(i > 0){
-        i = 0;
-        Serial.println(fib1);
-        Serial.println(fib2);
-        delay(1000);
-      }else{
-        i++;
-      }
+  while(Serial.available()){
+    str[i] = Serial.read();
+    i++;
+  }
+  // p a p a k
+  // 0 1 2 3 4
+  bool jeste = true;
+  for(int j = 0; j < i/2; j++){
+    if(str[j] != str[i-j-1]){
+      jeste = false;
     }
-    temp = fib2;
-    fib2 += fib1;
-    fib1 = temp;
-  } 
+  }  
+
+  if(jeste){
+    Serial.print("\"");
+    Serial.print(str);
+    Serial.print("\"");
+    Serial.println(" jeste palindrom.");
+  }else{
+    Serial.print("\"");
+    Serial.print(str);
+    Serial.print("\"");
+    Serial.println(" nije palindrom.");
+  }
+
+  //cleanup
+  for(int i = 0; i < 1000; i++){
+    str[i] = 0;
+  }
 }
 ```
 <script>
