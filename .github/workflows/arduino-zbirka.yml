@@ -1,0 +1,24 @@
+name: Arduino zbirka zadataka
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  objavi:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: sphinx-build -b html . _build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build
+      - uses: actions/deploy-pages@v4
