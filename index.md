@@ -18,8 +18,8 @@ https://programski-jezici-i-strukture-podataka.github.io/zbirka-zadataka/zadaci/
 ```{toctree}
 :maxdepth: 2
 
-Zadaci/Serijska komunikacija
-Zadaci/LCD i tasteri
-Zadaci/PLS7
-Zadaci/PLS7 - tajmeri i prekidi
+zadaci/Serijska komunikacija
+zadaci/LCD i tasteri
+zadaci/PLS7
+zadaci/PLS7 - tajmeri i prekidi
 ```
