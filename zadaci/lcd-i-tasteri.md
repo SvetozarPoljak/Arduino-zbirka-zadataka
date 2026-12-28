@@ -10,4 +10,5 @@ unos-i-pomeranje-reklame
 riziko
 vesala
 trceca-reklama
+ribar
 ```
