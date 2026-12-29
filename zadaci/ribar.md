@@ -4,7 +4,7 @@ Napisati program koji na LCD displeju prikazuje ribara koji peca ribu.
 
 | Ribar | Riba |
 |:---:|:---:|
-| ![Ribar](ribar.svg) | ![Riba](riba.svg) |
+| ![Ribar](ribar_sl.svg) | ![Riba](riba_sl.svg) |
 
 ## Početak igre
 
