@@ -105,6 +105,14 @@ byte riba[8] = {
   B10001
 };
 
+void nacrtaj(){
+  lcd.clear();
+  lcd.setCursor(ribar_x, ribar_y);
+  lcd.write(ribarID);
+  lcd.setCursor(riba_x, riba_y);
+  lcd.write(ribaID);
+}
+
 void setup() {
   // put your setup code here, to run once:
   randomSeed(analogRead(A1));
@@ -124,10 +132,7 @@ void loop() {
   riba_x = random(0, 16);
   riba_y = 1;
   
-  lcd.setCursor(ribar_x, ribar_y);
-  lcd.write(ribarID);
-  lcd.setCursor(riba_x, riba_y);
-  lcd.write(ribaID);
+  nacrtaj();
   trenutak1 = millis();
   while(broj_pokusaja > 0 && broj_ulovljenih < 5){
     novo = ocitajTaster();
@@ -137,10 +142,12 @@ void loop() {
       switch (novo){
         case LEFT:{
           if(ribar_x > 0) ribar_x--;
+          nacrtaj();
           break;
         }
         case RIGHT:{
           if(ribar_x < 15) ribar_x++;
+          nacrtaj();
           break;
         }
         case DOWN:{
@@ -155,46 +162,28 @@ void loop() {
             }while(riba_x == tempx && riba_y == tempy);
             riba_x = tempx;
             riba_y = tempy;
-            lcd.clear();
-            lcd.setCursor(ribar_x, ribar_y);
-            lcd.write(ribarID);
-            lcd.setCursor(riba_x, riba_y);
-            lcd.write(ribaID);
+            nacrtaj();
             trenutak1 = millis();
           }else{
             lcd.clear();
             lcd.print("PROMASAJ!");
             delay(1000);
             broj_pokusaja--;
-            lcd.clear();
-            lcd.setCursor(ribar_x, ribar_y);
-            lcd.write(ribarID);
-            lcd.setCursor(riba_x, riba_y);
-            lcd.write(ribaID);
+            nacrtaj();
             trenutak1 = millis();
           }
           break;
         }
       }
-      lcd.clear();
-      lcd.setCursor(ribar_x, ribar_y);
-      lcd.write(ribarID);
-      lcd.setCursor(riba_x, riba_y);
-      lcd.write(ribaID);
     }
   
     if(millis() - trenutak1 > 449){
-      lcd.clear();
       if(riba_x == 15)
         riba_x = 0;
       else
         riba_x++;
       trenutak1 = millis();
-
-      lcd.setCursor(riba_x, riba_y);
-      lcd.write(ribaID);
-      lcd.setCursor(ribar_x, ribar_y);
-      lcd.write(ribarID);
+      nacrtaj();
     }
   }
   if(broj_pokusaja == 0){
@@ -209,7 +198,6 @@ void loop() {
     lcd.print("RIBAR GODINE!");
   }
   while(ocitajTaster() != SELECT);
-  lcd.clear();
 }
 
 byte ocitajTaster()
@@ -220,15 +208,15 @@ byte ocitajTaster()
   switch(SHIELD){
     case 0:
     {
-      if (tmp > 635 && tmp < 645) //SELECT
+      if (tmp > 635 && tmp < 650) //SELECT
         pritisnuto = SELECT;
-      if (tmp > 405 && tmp < 415) //LEFT
+      if (tmp > 405 && tmp < 420) //LEFT
         pritisnuto = LEFT;
-      if (tmp > 95 && tmp < 105) //UP
+      if (tmp > 95 && tmp < 110) //UP
         pritisnuto = UP;
-      if (tmp > 252 && tmp < 262) //DOWN
+      if (tmp > 252 && tmp < 270) //DOWN
         pritisnuto = DOWN;
-      if (tmp < 5) //RIGHT
+      if (tmp < 10) //RIGHT
         pritisnuto = RIGHT;
       break;
     }
