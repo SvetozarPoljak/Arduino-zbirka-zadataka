@@ -33,7 +33,7 @@ se pomera po displeju **s desna na levo**, sa korakom od 100 ms.
 #define RIGHT 5
 #define NONE 0
 
-#define SHIELD 1
+#define SHIELD 0
 
 //ASCII opseg
 #define MIN_veliko_sl 65
@@ -131,15 +131,15 @@ byte ocitajTaster()
   switch(SHIELD){
     case 0:
     {
-      if (tmp > 635 && tmp < 645) //SELECT
+      if (tmp > 635 && tmp < 650) //SELECT
         pritisnuto = SELECT;
-      if (tmp > 405 && tmp < 415) //LEFT
+      if (tmp > 405 && tmp < 420) //LEFT
         pritisnuto = LEFT;
-      if (tmp > 95 && tmp < 105) //UP
+      if (tmp > 95 && tmp < 110) //UP
         pritisnuto = UP;
-      if (tmp > 252 && tmp < 262) //DOWN
+      if (tmp > 252 && tmp < 270) //DOWN
         pritisnuto = DOWN;
-      if (tmp < 5) //RIGHT
+      if (tmp < 10) //RIGHT
         pritisnuto = RIGHT;
       break;
     }
