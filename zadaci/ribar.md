@@ -27,23 +27,38 @@ Pritiskom na taster **DOWN** ribar baca udicu.
 
 | Položaj ribara | Poruka (1 s) | Posledica |
 |---|---|---|
-| tačno iznad ribe | `ULOV!` | ulov se uvećava, nova riba se pojavljuje na slučajnoj poziciji |
+| tačno iznad ribe |   `ULOV!`   | ulov se uvećava, nova riba se pojavljuje na slučajnoj poziciji |
 | bilo gde drugde | `PROMASAJ!` | igrač gubi jedan pokušaj |
 
 Nakon poruke igra se nastavlja od zatečenog stanja.
 
 ## Kraj igre
 
-- Kada igrač ulovi **5 riba**, u gornjem redu ispisuje se `RIBAR GODINE!`.
-- Kada potroši **sva 3 pokušaja**, ispisuje se:
+Igra se završava na jedan od dva načina.
+
+### Pobeda: ulovljeno 5 riba
+
+U gornjem redu displeja ispisuje se `RIBAR GODINE!`:
+
+```text
+|RIBAR GODINE!   |
+|                |
+```
+
+### Poraz: potrošena sva 3 pokušaja
+
+U gornjem redu ispisuje se `KRAJ IGRE`, a u donjem broj ulovljenih riba.
+Na primer, ako su ulovljene dve:
 
 ```text
 |KRAJ IGRE       |
 |ULOV: 2         |
 ```
 
-Pritiskom na taster **SELECT** igra počinje iz početka. Na taj taster program
-reaguje samo na kraju igre.
+### Nova igra
+
+Pritiskom na taster **SELECT** igra počinje iz početka. Na ovaj taster
+program reaguje **samo kada je igra završena**.
 
 ## Rešenje
 
