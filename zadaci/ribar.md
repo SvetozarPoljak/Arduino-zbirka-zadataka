@@ -126,6 +126,8 @@ void loop() {
   
   lcd.setCursor(ribar_x, ribar_y);
   lcd.write(ribarID);
+  lcd.setCursor(riba_x, riba_y);
+  lcd.write(ribaID);
   trenutak1 = millis();
   while(broj_pokusaja > 0 && broj_ulovljenih < 5){
     novo = ocitajTaster();
@@ -153,6 +155,9 @@ void loop() {
             }while(riba_x == tempx && riba_y == tempy);
             riba_x = tempx;
             riba_y = tempy;
+            lcd.clear();
+            lcd.setCursor(ribar_x, ribar_y);
+            lcd.write(ribarID);
             lcd.setCursor(riba_x, riba_y);
             lcd.write(ribaID);
             trenutak1 = millis();
@@ -161,6 +166,9 @@ void loop() {
             lcd.print("PROMASAJ!");
             delay(1000);
             broj_pokusaja--;
+            lcd.clear();
+            lcd.setCursor(ribar_x, ribar_y);
+            lcd.write(ribarID);
             lcd.setCursor(riba_x, riba_y);
             lcd.write(ribaID);
             trenutak1 = millis();
@@ -168,12 +176,12 @@ void loop() {
           break;
         }
       }
+      lcd.clear();
+      lcd.setCursor(ribar_x, ribar_y);
+      lcd.write(ribarID);
+      lcd.setCursor(riba_x, riba_y);
+      lcd.write(ribaID);
     }
-    lcd.clear();
-    lcd.setCursor(ribar_x, ribar_y);
-    lcd.write(ribarID);
-    lcd.setCursor(riba_x, riba_y);
-    lcd.write(ribaID);
   
     if(millis() - trenutak1 > 449){
       lcd.clear();
@@ -185,6 +193,8 @@ void loop() {
 
       lcd.setCursor(riba_x, riba_y);
       lcd.write(ribaID);
+      lcd.setCursor(ribar_x, ribar_y);
+      lcd.write(ribarID);
     }
   }
   if(broj_pokusaja == 0){
@@ -199,6 +209,7 @@ void loop() {
     lcd.print("RIBAR GODINE!");
   }
   while(ocitajTaster() != SELECT);
+  lcd.clear();
 }
 
 byte ocitajTaster()
